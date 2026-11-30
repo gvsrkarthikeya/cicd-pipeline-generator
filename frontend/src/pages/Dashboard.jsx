@@ -155,7 +155,9 @@ export default function Dashboard() {
               ))}
             </div>
           ) : filteredRepos.length === 0 ? (
-            <p className="dashboard-state">{t('dashboard.searchEmpty')}</p>
+            <p className="dashboard-state">
+              {repos.length === 0 ? t('dashboard.empty') : t('dashboard.searchEmpty')}
+            </p>
           ) : (
             <div className="repo-grid">
               {filteredRepos.map((repo) => (

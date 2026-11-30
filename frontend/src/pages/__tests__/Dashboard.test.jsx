@@ -75,6 +75,14 @@ describe('Dashboard', () => {
     expect(screen.getByText('No repositories match your search.')).toBeInTheDocument();
   });
 
+  it('shows an onboarding message when the user has no repositories', async () => {
+    api.get.mockResolvedValue({ data: { repos: [] } });
+    renderDashboard();
+
+    expect(await screen.findByText(/haven't added any repositories yet/)).toBeInTheDocument();
+    expect(screen.queryByText('No repositories match your search.')).not.toBeInTheDocument();
+  });
+
   it('opens the add-repository modal', async () => {
     api.get.mockResolvedValue({ data: { repos: [] } });
     renderDashboard();

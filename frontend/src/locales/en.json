@@ -210,6 +210,7 @@
     "lastAnalyzed": "Last analyzed: {time}",
     "addRepository": "Add Repository",
     "searchPlaceholder": "Search repositories…",
+    "empty": "You haven't added any repositories yet. Click \"Analyze Repo\" to get started.",
     "searchEmpty": "No repositories match your search."
   },
   "addRepo": {
